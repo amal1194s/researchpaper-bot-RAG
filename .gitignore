@@ -1,0 +1,20 @@
+# Environment & Secrets
+.env
+*.env
+
+# Vector Stores & Cache
+chroma_db/
+.chroma/
+faiss_index/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Virtual Environment
+venv/
+env/
+.venv/
+
+# Downloaded PDF data cache (optional, keep or ignore as needed)
+*.log
