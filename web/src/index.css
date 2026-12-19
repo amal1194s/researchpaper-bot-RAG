@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Editorial Research Palette — synthesized from 21st.dev "432 Editorial" & "Modern Minimal" */
+:root {
+  --background: #F9F8F4;
+  --foreground: #14171F;
+  --card: #FFFFFF;
+  --card-foreground: #14171F;
+  --popover: #FFFFFF;
+  --popover-foreground: #14171F;
+  --primary: #0F2942;
+  --primary-foreground: #F9F8F4;
+  --secondary: #F0EFEA;
+  --secondary-foreground: #2C313C;
+  --muted: #F2F1EC;
+  --muted-foreground: #5E6472;
+  --accent: #E9EFF6;
+  --accent-foreground: #0F2942;
+  --destructive: #B42318;
+  --destructive-foreground: #FFFFFF;
+  --success: #067647;
+  --success-bg: #ECFDF3;
+  --warning: #B54708;
+  --warning-bg: #FFFAEB;
+  --highlight: #FDE68A;
+  --highlight-foreground: #451A03;
+  --border: #E4E2DA;
+  --border-strong: #CECBBF;
+  --input: #E4E2DA;
+  --ring: #0F2942;
+  --sidebar: #F3F2EC;
+  --sidebar-foreground: #1B1F27;
+  --sidebar-border: #E4E2DA;
+  --sidebar-accent: #E7E5DC;
+  --radius: 0.75rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Source Serif 4", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+.dark {
+  --background: #0D1117;
+  --foreground: #ECEEF2;
+  --card: #141922;
+  --card-foreground: #ECEEF2;
+  --popover: #171D28;
+  --popover-foreground: #ECEEF2;
+  --primary: #E8EEF5;
+  --primary-foreground: #0D1117;
+  --secondary: #1C2330;
+  --secondary-foreground: #D3D8E2;
+  --muted: #171D28;
+  --muted-foreground: #8E97A8;
+  --accent: #1B2A3E;
+  --accent-foreground: #B8D4F4;
+  --destructive: #F97066;
+  --destructive-foreground: #14171F;
+  --success: #47CD89;
+  --success-bg: rgba(71, 205, 137, 0.12);
+  --warning: #FDB022;
+  --warning-bg: rgba(253, 176, 34, 0.12);
+  --highlight: rgba(251, 191, 36, 0.28);
+  --highlight-foreground: #FEF3C7;
+  --border: #242C3A;
+  --border-strong: #364154;
+  --input: #242C3A;
+  --ring: #7BB0E8;
+  --sidebar: #10151E;
+  --sidebar-foreground: #E2E6EE;
+  --sidebar-border: #202736;
+  --sidebar-accent: #1B2230;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --font-sans: var(--font-sans);
+  --font-serif: var(--font-serif);
+  --font-mono: var(--font-mono);
+  --radius-lg: var(--radius);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+.font-serif-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile press & subtle enter animations inspired by 21st.dev chat-02 & source-document */
+.press-subtle {
+  transition: transform 150ms var(--ease-out), background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out), color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+}
+.press-subtle:active {
+  transform: scale(0.97);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-enter {
+  animation: fadeSlideUp 220ms var(--ease-out) both;
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-drawer {
+  animation: slideInRight 220ms var(--ease-out) both;
+}
+
+/* Thin refined scrollbars */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.thin-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 9999px;
+}
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--muted-foreground);
+}
+
+/* Subtle citation pulse */
+.citation-mark {
+  background-color: var(--highlight);
+  color: var(--highlight-foreground);
+  border-radius: 3px;
+  padding: 0 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-enter,
+  .animate-drawer {
+    animation: none;
+  }
+  .press-subtle:active {
+    transform: none;
+  }
+}

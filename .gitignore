@@ -18,3 +18,9 @@ env/
 
 # Downloaded PDF data cache (optional, keep or ignore as needed)
 *.log
+
+# Frontend dependencies & build output
+web/node_modules/
+web/dist/
+*.tsbuildinfo
+.DS_Store
